@@ -1,0 +1,15 @@
+{
+  "name": "slvctrlplus-integration-dglab",
+  "version": "0.1.0",
+  "description": "DG-LAB devices (Coyote 2.0 and 3.0, Pawprint, Civet, Opossum) for SlvCtrl+, over their Bluetooth protocol",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

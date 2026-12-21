@@ -1,0 +1,49 @@
+{
+  "name": "DG-LAB",
+  "kind": "devices",
+  "version": "0.1.0",
+  "description": "DG-LAB devices driven directly over Bluetooth: the Coyote 2.0 and 3.0 stimulators, and the Pawprint, Civet and Opossum accessories.",
+  "author": "SlvCtrl+ community",
+  "license": "MIT",
+  "connection": "bluetooth",
+  "guide": "https://github.com/dungeonlab-open/dglab-bluetooth-protocol",
+  "keywords": ["dg-lab", "dglab", "dungeonlab", "coyote", "e-stim", "estim", "electro", "bluetooth", "ble"],
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#f2b100\" d=\"M11 15H6l7-14v8h5l-7 14v-8Z\"/></svg>",
+  "server": {
+    "apiVersion": 1,
+    "entry": "index.js",
+    "provider": "dgLab"
+  },
+  "devices": [
+    {
+      "name": "Coyote 3.0",
+      "model": "dgLabCoyote3",
+      "description": "Two-channel e-stim unit. Intensity, pulse frequency, pulse level and limit per channel.",
+      "keywords": ["47L121000", "coyote 3", "e-stim", "power box"]
+    },
+    {
+      "name": "Coyote 2.0",
+      "model": "dgLabCoyote2",
+      "description": "Two-channel e-stim unit, previous generation. Same controls as the 3.0.",
+      "keywords": ["D-LAB ESTIM01", "coyote 2", "e-stim", "power box"]
+    },
+    {
+      "name": "Pawprint",
+      "model": "dgLabPawprint",
+      "description": "Wireless button sensor: button, movement, angles and external voltage, plus its shoulder lights.",
+      "keywords": ["47L120300", "47L120100", "button", "sensor", "paw prints"]
+    },
+    {
+      "name": "Civet",
+      "model": "dgLabCivet",
+      "description": "Edging sensor: pressure in kPa.",
+      "keywords": ["47L124000", "pressure", "edging", "sensor"]
+    },
+    {
+      "name": "Opossum",
+      "model": "dgLabOpossum",
+      "description": "Two-channel vibration controller: intensity and vibration level per channel, and its buttons.",
+      "keywords": ["47L127000", "vibration", "vibrator", "controller"]
+    }
+  ]
+}
