@@ -14,7 +14,22 @@ const PROVIDER = 'dgLab';
 // The standard "device name" characteristic
 const NAME = '1800/2a00';
 
-/** A device that says nothing about itself in its advertisement: no name, service or maker. */
+// Maker numbers are handed out in order by the Bluetooth SIG and are still far below this
+const FIRST_UNASSIGNED_MAKER = 0x2000;
+
+/**
+ * Whether the advertisement names a real maker. Linux passes on the bytes a Coyote 3.0 sends in
+ * that place, which name no maker at all (Windows drops them), so those do not count.
+ */
+const hasKnownMaker = data => {
+    if (undefined === data || null === data || data.length < 2) {
+        return (data?.length ?? 0) > 0;
+    }
+
+    return data.readUInt16LE(0) < FIRST_UNASSIGNED_MAKER;
+};
+
+/** A device that says nothing about itself in its advertisement: no name, service or real maker. */
 export const isAnonymous = peripheral => {
     const advertisement = peripheral.advertisement ?? {};
     const name = advertisement.localName;
@@ -22,7 +37,7 @@ export const isAnonymous = peripheral => {
     // "connectable" is not looked at: Windows reports a Coyote 3.0 as not connectable, and it is
     return ('string' !== typeof name || '' === name.trim())
         && 0 === (advertisement.serviceUuids ?? []).length
-        && 0 === (advertisement.manufacturerData?.length ?? 0)
+        && !hasKnownMaker(advertisement.manufacturerData)
         && 0 === (advertisement.serviceData ?? []).length;
 };
 
