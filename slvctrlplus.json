@@ -1,13 +1,23 @@
 {
   "name": "DG-LAB",
   "kind": "devices",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DG-LAB devices driven directly over Bluetooth: the Coyote 2.0 and 3.0 stimulators, and the Pawprint, Civet and Opossum accessories.",
   "author": "SlvCtrl+ community",
   "license": "MIT",
   "connection": "bluetooth",
   "guide": "https://github.com/dungeonlab-open/dglab-bluetooth-protocol",
-  "keywords": ["dg-lab", "dglab", "dungeonlab", "coyote", "e-stim", "estim", "electro", "bluetooth", "ble"],
+  "keywords": [
+    "dg-lab",
+    "dglab",
+    "dungeonlab",
+    "coyote",
+    "e-stim",
+    "estim",
+    "electro",
+    "bluetooth",
+    "ble"
+  ],
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#f2b100\" d=\"M11 15H6l7-14v8h5l-7 14v-8Z\"/></svg>",
   "server": {
     "apiVersion": 1,
@@ -19,31 +29,939 @@
       "name": "Coyote 3.0",
       "model": "dgLabCoyote3",
       "description": "Two-channel e-stim unit. Intensity, pulse frequency, pulse level and limit per channel.",
-      "keywords": ["47L121000", "coyote 3", "e-stim", "power box"]
+      "keywords": [
+        "47L121000",
+        "coyote 3",
+        "e-stim",
+        "power box"
+      ],
+      "card": {
+        "levels": {
+          "bars": [
+            {
+              "label": "Channel A",
+              "value": "strengthA",
+              "limit": "limitA"
+            },
+            {
+              "label": "Channel B",
+              "value": "strengthB",
+              "limit": "limitB"
+            }
+          ]
+        },
+        "body": [
+          {
+            "type": "toggle",
+            "attribute": "paused",
+            "size": "large",
+            "off": {
+              "label": "Pause",
+              "icon": "mdi-pause",
+              "color": "error"
+            },
+            "on": {
+              "label": "Resume",
+              "icon": "mdi-play",
+              "color": "success"
+            }
+          },
+          {
+            "type": "note",
+            "text": "Output is off. Levels are kept; resuming brings them back gradually.",
+            "when": {
+              "attribute": "paused",
+              "is": true
+            }
+          },
+          {
+            "type": "group",
+            "title": "Channel A",
+            "switch": "modeA",
+            "blocks": [
+              {
+                "type": "action",
+                "attribute": "shockA",
+                "label": "Shock A",
+                "icon": "mdi-flash",
+                "color": "warning",
+                "when": {
+                  "attribute": "modeA",
+                  "is": 1
+                },
+                "disabledWhen": {
+                  "any": [
+                    {
+                      "attribute": "paused",
+                      "is": true
+                    },
+                    {
+                      "attribute": "strengthA",
+                      "is": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "note",
+                "text": "Raise the A bar first: a shock uses its level.",
+                "when": {
+                  "all": [
+                    {
+                      "attribute": "modeA",
+                      "is": 1
+                    },
+                    {
+                      "attribute": "strengthA",
+                      "is": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "note",
+                "text": "Silent until pressed: half a second at the A level and frequency.",
+                "when": {
+                  "all": [
+                    {
+                      "attribute": "modeA",
+                      "is": 1
+                    },
+                    {
+                      "attribute": "strengthA",
+                      "above": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "select",
+                "attribute": "patternA",
+                "label": "Pattern",
+                "previews": "patterns",
+                "when": {
+                  "attribute": "modeA",
+                  "is": 0
+                },
+                "playingWhen": {
+                  "all": [
+                    {
+                      "attribute": "paused",
+                      "not": true
+                    },
+                    {
+                      "attribute": "strengthA",
+                      "above": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "slider",
+                "attribute": "frequencyA",
+                "label": "Frequency",
+                "unit": "Hz",
+                "steps": true,
+                "disabledWhen": {
+                  "all": [
+                    {
+                      "attribute": "modeA",
+                      "is": 0
+                    },
+                    {
+                      "attribute": "patternA",
+                      "in": [
+                        1,
+                        2
+                      ]
+                    }
+                  ]
+                },
+                "disabledText": "set by the pattern"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "title": "Channel B",
+            "switch": "modeB",
+            "blocks": [
+              {
+                "type": "action",
+                "attribute": "shockB",
+                "label": "Shock B",
+                "icon": "mdi-flash",
+                "color": "warning",
+                "when": {
+                  "attribute": "modeB",
+                  "is": 1
+                },
+                "disabledWhen": {
+                  "any": [
+                    {
+                      "attribute": "paused",
+                      "is": true
+                    },
+                    {
+                      "attribute": "strengthB",
+                      "is": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "note",
+                "text": "Raise the B bar first: a shock uses its level.",
+                "when": {
+                  "all": [
+                    {
+                      "attribute": "modeB",
+                      "is": 1
+                    },
+                    {
+                      "attribute": "strengthB",
+                      "is": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "note",
+                "text": "Silent until pressed: half a second at the B level and frequency.",
+                "when": {
+                  "all": [
+                    {
+                      "attribute": "modeB",
+                      "is": 1
+                    },
+                    {
+                      "attribute": "strengthB",
+                      "above": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "select",
+                "attribute": "patternB",
+                "label": "Pattern",
+                "previews": "patterns",
+                "when": {
+                  "attribute": "modeB",
+                  "is": 0
+                },
+                "playingWhen": {
+                  "all": [
+                    {
+                      "attribute": "paused",
+                      "not": true
+                    },
+                    {
+                      "attribute": "strengthB",
+                      "above": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "slider",
+                "attribute": "frequencyB",
+                "label": "Frequency",
+                "unit": "Hz",
+                "steps": true,
+                "disabledWhen": {
+                  "all": [
+                    {
+                      "attribute": "modeB",
+                      "is": 0
+                    },
+                    {
+                      "attribute": "patternB",
+                      "in": [
+                        1,
+                        2
+                      ]
+                    }
+                  ]
+                },
+                "disabledText": "set by the pattern"
+              }
+            ]
+          }
+        ],
+        "battery": "battery",
+        "previews": {
+          "patterns": {
+            "No pattern": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "Breathing": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100,
+              100,
+              100,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Tide": [
+              0,
+              16,
+              33,
+              50,
+              66,
+              83,
+              100,
+              92,
+              84,
+              76,
+              68,
+              0,
+              16,
+              33,
+              50,
+              66,
+              83,
+              100,
+              92,
+              84,
+              76,
+              68,
+              0
+            ],
+            "Pulse": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Wave": [
+              20,
+              22,
+              28,
+              36,
+              48,
+              60,
+              72,
+              84,
+              92,
+              98,
+              100,
+              98,
+              92,
+              84,
+              72,
+              60,
+              48,
+              36,
+              28,
+              22
+            ],
+            "Ramp": [
+              3,
+              7,
+              10,
+              13,
+              17,
+              20,
+              23,
+              27,
+              30,
+              33,
+              37,
+              40,
+              43,
+              47,
+              50,
+              53,
+              57,
+              60,
+              63,
+              67,
+              70,
+              73,
+              77,
+              80,
+              83,
+              87,
+              90,
+              93,
+              97,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
     },
     {
       "name": "Coyote 2.0",
       "model": "dgLabCoyote2",
       "description": "Two-channel e-stim unit, previous generation. Same controls as the 3.0.",
-      "keywords": ["D-LAB ESTIM01", "coyote 2", "e-stim", "power box"]
+      "keywords": [
+        "D-LAB ESTIM01",
+        "coyote 2",
+        "e-stim",
+        "power box"
+      ],
+      "card": {
+        "levels": {
+          "bars": [
+            {
+              "label": "Channel A",
+              "value": "strengthA",
+              "limit": "limitA"
+            },
+            {
+              "label": "Channel B",
+              "value": "strengthB",
+              "limit": "limitB"
+            }
+          ]
+        },
+        "body": [
+          {
+            "type": "toggle",
+            "attribute": "paused",
+            "size": "large",
+            "off": {
+              "label": "Pause",
+              "icon": "mdi-pause",
+              "color": "error"
+            },
+            "on": {
+              "label": "Resume",
+              "icon": "mdi-play",
+              "color": "success"
+            }
+          },
+          {
+            "type": "note",
+            "text": "Output is off. Levels are kept; resuming brings them back gradually.",
+            "when": {
+              "attribute": "paused",
+              "is": true
+            }
+          },
+          {
+            "type": "group",
+            "title": "Channel A",
+            "switch": "modeA",
+            "blocks": [
+              {
+                "type": "action",
+                "attribute": "shockA",
+                "label": "Shock A",
+                "icon": "mdi-flash",
+                "color": "warning",
+                "when": {
+                  "attribute": "modeA",
+                  "is": 1
+                },
+                "disabledWhen": {
+                  "any": [
+                    {
+                      "attribute": "paused",
+                      "is": true
+                    },
+                    {
+                      "attribute": "strengthA",
+                      "is": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "note",
+                "text": "Raise the A bar first: a shock uses its level.",
+                "when": {
+                  "all": [
+                    {
+                      "attribute": "modeA",
+                      "is": 1
+                    },
+                    {
+                      "attribute": "strengthA",
+                      "is": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "note",
+                "text": "Silent until pressed: half a second at the A level and frequency.",
+                "when": {
+                  "all": [
+                    {
+                      "attribute": "modeA",
+                      "is": 1
+                    },
+                    {
+                      "attribute": "strengthA",
+                      "above": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "select",
+                "attribute": "patternA",
+                "label": "Pattern",
+                "previews": "patterns",
+                "when": {
+                  "attribute": "modeA",
+                  "is": 0
+                },
+                "playingWhen": {
+                  "all": [
+                    {
+                      "attribute": "paused",
+                      "not": true
+                    },
+                    {
+                      "attribute": "strengthA",
+                      "above": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "slider",
+                "attribute": "frequencyA",
+                "label": "Frequency",
+                "unit": "Hz",
+                "steps": true,
+                "disabledWhen": {
+                  "all": [
+                    {
+                      "attribute": "modeA",
+                      "is": 0
+                    },
+                    {
+                      "attribute": "patternA",
+                      "in": [
+                        1,
+                        2
+                      ]
+                    }
+                  ]
+                },
+                "disabledText": "set by the pattern"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "title": "Channel B",
+            "switch": "modeB",
+            "blocks": [
+              {
+                "type": "action",
+                "attribute": "shockB",
+                "label": "Shock B",
+                "icon": "mdi-flash",
+                "color": "warning",
+                "when": {
+                  "attribute": "modeB",
+                  "is": 1
+                },
+                "disabledWhen": {
+                  "any": [
+                    {
+                      "attribute": "paused",
+                      "is": true
+                    },
+                    {
+                      "attribute": "strengthB",
+                      "is": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "note",
+                "text": "Raise the B bar first: a shock uses its level.",
+                "when": {
+                  "all": [
+                    {
+                      "attribute": "modeB",
+                      "is": 1
+                    },
+                    {
+                      "attribute": "strengthB",
+                      "is": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "note",
+                "text": "Silent until pressed: half a second at the B level and frequency.",
+                "when": {
+                  "all": [
+                    {
+                      "attribute": "modeB",
+                      "is": 1
+                    },
+                    {
+                      "attribute": "strengthB",
+                      "above": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "select",
+                "attribute": "patternB",
+                "label": "Pattern",
+                "previews": "patterns",
+                "when": {
+                  "attribute": "modeB",
+                  "is": 0
+                },
+                "playingWhen": {
+                  "all": [
+                    {
+                      "attribute": "paused",
+                      "not": true
+                    },
+                    {
+                      "attribute": "strengthB",
+                      "above": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "slider",
+                "attribute": "frequencyB",
+                "label": "Frequency",
+                "unit": "Hz",
+                "steps": true,
+                "disabledWhen": {
+                  "all": [
+                    {
+                      "attribute": "modeB",
+                      "is": 0
+                    },
+                    {
+                      "attribute": "patternB",
+                      "in": [
+                        1,
+                        2
+                      ]
+                    }
+                  ]
+                },
+                "disabledText": "set by the pattern"
+              }
+            ]
+          }
+        ],
+        "battery": "battery",
+        "previews": {
+          "patterns": {
+            "No pattern": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "Breathing": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100,
+              100,
+              100,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Tide": [
+              0,
+              16,
+              33,
+              50,
+              66,
+              83,
+              100,
+              92,
+              84,
+              76,
+              68,
+              0,
+              16,
+              33,
+              50,
+              66,
+              83,
+              100,
+              92,
+              84,
+              76,
+              68,
+              0
+            ],
+            "Pulse": [
+              100,
+              100,
+              100,
+              100,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Wave": [
+              20,
+              22,
+              28,
+              36,
+              48,
+              60,
+              72,
+              84,
+              92,
+              98,
+              100,
+              98,
+              92,
+              84,
+              72,
+              60,
+              48,
+              36,
+              28,
+              22
+            ],
+            "Ramp": [
+              3,
+              7,
+              10,
+              13,
+              17,
+              20,
+              23,
+              27,
+              30,
+              33,
+              37,
+              40,
+              43,
+              47,
+              50,
+              53,
+              57,
+              60,
+              63,
+              67,
+              70,
+              73,
+              77,
+              80,
+              83,
+              87,
+              90,
+              93,
+              97,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
     },
     {
       "name": "Pawprint",
       "model": "dgLabPawprint",
       "description": "Wireless button sensor: button, movement, angles and external voltage, plus its shoulder lights.",
-      "keywords": ["47L120300", "47L120100", "button", "sensor", "paw prints"]
+      "keywords": [
+        "47L120300",
+        "47L120100",
+        "button",
+        "sensor",
+        "paw prints"
+      ],
+      "card": {
+        "hidden": true
+      }
     },
     {
       "name": "Civet",
       "model": "dgLabCivet",
       "description": "Edging sensor: pressure in kPa.",
-      "keywords": ["47L124000", "pressure", "edging", "sensor"]
+      "keywords": [
+        "47L124000",
+        "pressure",
+        "edging",
+        "sensor"
+      ],
+      "card": {
+        "elsewhere": [
+          "resetPressure",
+          "flipDisplay"
+        ],
+        "body": [
+          {
+            "type": "reading",
+            "attribute": "pressure",
+            "unit": "kPa",
+            "decimals": 1
+          },
+          {
+            "type": "range",
+            "low": "rangeMin",
+            "high": "rangeMax",
+            "label": "Pressure range",
+            "unit": "kPa",
+            "help": "The pressures that count as 0 % and 100 % on the Pressure bar. Arousal uses the width of the range too: the narrower it is, the faster a squeeze fills the bar."
+          },
+          {
+            "type": "meter",
+            "attribute": "pressurePercent",
+            "label": "Pressure"
+          },
+          {
+            "type": "meter",
+            "attribute": "arousal",
+            "label": "Arousal",
+            "color": "warning"
+          }
+        ],
+        "battery": "battery"
+      }
     },
     {
       "name": "Opossum",
       "model": "dgLabOpossum",
       "description": "Two-channel vibration controller: intensity and vibration level per channel, and its buttons.",
-      "keywords": ["47L127000", "vibration", "vibrator", "controller"]
+      "keywords": [
+        "47L127000",
+        "vibration",
+        "vibrator",
+        "controller"
+      ],
+      "card": {
+        "elsewhere": [
+          "buttons"
+        ],
+        "levels": {
+          "bars": [
+            {
+              "label": "1st",
+              "value": "strengthA"
+            },
+            {
+              "label": "2nd",
+              "value": "strengthB"
+            }
+          ]
+        },
+        "body": [
+          {
+            "type": "row",
+            "blocks": [
+              {
+                "type": "zero",
+                "attributes": [
+                  "strengthA",
+                  "strengthB"
+                ],
+                "label": "Stop"
+              },
+              {
+                "type": "toggle",
+                "attribute": "paused",
+                "variant": "tonal",
+                "off": {
+                  "label": "Pause",
+                  "icon": "mdi-pause"
+                },
+                "on": {
+                  "label": "Resume",
+                  "icon": "mdi-play",
+                  "color": "success"
+                }
+              }
+            ]
+          },
+          {
+            "type": "note",
+            "text": "Vibration is off. Levels are kept.",
+            "when": {
+              "attribute": "paused",
+              "is": true
+            }
+          },
+          {
+            "type": "slider",
+            "attribute": "vibrationA",
+            "label": "1st vibration",
+            "unit": "%"
+          },
+          {
+            "type": "slider",
+            "attribute": "vibrationB",
+            "label": "2nd vibration",
+            "unit": "%"
+          }
+        ],
+        "battery": "battery"
+      }
     }
   ]
 }

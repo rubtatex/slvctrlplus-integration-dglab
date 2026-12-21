@@ -101,7 +101,7 @@ so the values above replace whatever the official app had stored.
 | `kind` | `"devices"` (default) for an integration that makes hardware work, `"virtual"` for helpers that need no hardware. Virtual ones are listed under *Virtual tools* instead of *Devices*. |
 | `name`, `version`, `description`, `author`, `license`, `icon` (SVG markup), `guide` (https link), `keywords` | Shown on the cards and used by the search. |
 | `connection` | `"bluetooth"`, `"usb"` or `"network"`: how the devices connect. Ignored for a virtual tool. |
-| `devices` | What it supports: `name`, and optionally `model` (the type the server reports once connected), `description`, `guide`, `keywords`. |
+| `devices` | What it supports: `name`, and optionally `model` (the type the server reports once connected), `description`, `guide`, `keywords`, and `card`: what the Mission Control card of the device holds. The app draws it with its own blocks; the format is in the app's `docs/device-cards.md`. |
 | `server` | `entry` (file to load), `provider` (name of the connection type it adds), `apiVersion`. |
 
 ## Files
