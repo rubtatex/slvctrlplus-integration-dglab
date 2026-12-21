@@ -48,6 +48,12 @@ The server needs the integration loader (`src/integration/` of the server in thi
 4. Turn the device on, close the DG-LAB phone app (a device talks to one host at a time) and
    keep it close to the server. It appears under **Devices**.
 
+The **Pawprint** does not show itself on its own: once it is on, press and hold its button until
+its three shoulder lights alternate between white and blue. Only then can it be found. A unit that
+announces itself as `47L120100` runs firmware 1.0: it connects, but the documentation only
+describes firmware 1.1 (`47L120300`), and on a real 1.0 unit no reading came through. Update it
+from the DG-LAB app (Settings, Update Accessory Firmware).
+
 The machine needs a Bluetooth Low Energy adapter, as for the other Bluetooth integrations.
 
 There is nothing to `npm install`: the integration has no dependency of its own.

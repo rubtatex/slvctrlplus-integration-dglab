@@ -7,6 +7,9 @@
   that know described cards; with older ones the devices get the generic card.
 - An unnamed Bluetooth device that does not answer when asked for its name is asked again, up to
   four times, instead of being ruled out at the first failure.
+- Seen on real hardware: a Pawprint with firmware 1.0 (`47L120100`) is found after a long press
+  on its button and connects, but sends no reading. The README says how to make it visible and
+  to update it.
 - The Pawprint is marked as having nothing to drive; the Opossum's buttons and the Civet's zero
   and display flip are marked as belonging on the Devices page.
 
