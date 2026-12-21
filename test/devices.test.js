@@ -263,6 +263,32 @@ test('Coyote 3.0: what clients receive', { skip }, async () => {
     }
 });
 
+test('Coyote 3.0: what automations can do with it', { skip }, async () => {
+    const { provider } = await createProvider({});
+    const { peripheral } = v3Peripheral('47L121000');
+    const device = await provider.connectBleDevice({ type: 'ble', detectionId: 'ble-auto', peripheral });
+
+    try {
+        const run = async (id, params) => device.getAutomation().actions.find(action => id === action.id).run(params);
+
+        await device.setAttribute('strengthA', 20);
+        await device.setAttribute('strengthB', 30);
+        await run('shock', { channel: 'A' });
+        assert.equal((await device.getAttribute('modeA')).value, 1, 'the channel is put in shock mode');
+        assert.equal((await device.getAttribute('modeB')).value, 0, 'the other one is left alone');
+        assert.notEqual(device.output('A'), null);
+
+        await run('shock', { channel: 'AB' });
+        assert.equal((await device.getAttribute('modeB')).value, 1);
+
+        await run('stopOutput', {});
+        assert.equal((await device.getAttribute('strengthA')).value, 0);
+        assert.equal((await device.getAttribute('strengthB')).value, 0);
+    } finally {
+        await device.close();
+    }
+});
+
 test('a lost connection closes the device', { skip }, async () => {
     const { provider } = await createProvider({});
     const { peripheral } = v3Peripheral('47L121000');

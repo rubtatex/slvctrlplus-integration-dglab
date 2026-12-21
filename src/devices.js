@@ -87,8 +87,51 @@ export const createDeviceClasses = api => {
     const SHOCK_MS = 500;
     const CHANNELS = ['A', 'B'];
 
+    /** For automations: both intensities to zero, on the devices that have two channels. */
+    const stopOutput = device => ({
+        id: 'stopOutput',
+        label: 'Set both channels to zero',
+        icon: 'mdi-stop',
+        run: async () => {
+            for (const channel of CHANNELS) {
+                await device.setAttribute(`strength${channel}`, 0);
+            }
+        },
+    });
+
     /** What the two stimulators share: pausing and resuming gradually, patterns, shock mode. */
     const stimulator = Base => class extends Base {
+        /** The actions automations get besides changing each attribute. */
+        getAutomation() {
+            return {
+                actions: [
+                    {
+                        id: 'shock',
+                        label: 'Give a shock',
+                        description: 'Half a second at the intensity of the channel, which is put in shock mode: '
+                            + 'it stays silent between shocks.',
+                        icon: 'mdi-flash',
+                        params: [{
+                            id: 'channel',
+                            label: 'Channel',
+                            type: 'choice',
+                            options: [{ value: 'A', label: 'A' }, { value: 'B', label: 'B' }, { value: 'AB', label: 'A and B' }],
+                        }],
+                        replaces: ['shockA', 'shockB'],
+                        run: async ({ channel }) => {
+                            for (const name of CHANNELS.filter(candidate => channel.includes(candidate))) {
+                                if (SHOCK_MODE !== this.attributes[`mode${name}`].value) {
+                                    await this.setAttribute(`mode${name}`, SHOCK_MODE);
+                                }
+                                await this.setAttribute(`shock${name}`, true);
+                            }
+                        },
+                    },
+                    stopOutput(this),
+                ],
+            };
+        }
+
         /**
          * What to play on a channel right now: { period, pulse } with pulse 1-100, or null for nothing.
          */
@@ -567,6 +610,10 @@ export const createDeviceClasses = api => {
     /* ------------------------------------------------------------ Opossum */
 
     class DgLabOpossumDevice extends DgLabDevice {
+        getAutomation() {
+            return { actions: [stopOutput(this)] };
+        }
+
         static attributes() {
             return {
                 strengthA: range('strengthA', 'Channel A intensity', undefined, 0, p.STRENGTH_MAX, 0),
