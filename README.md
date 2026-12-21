@@ -4,11 +4,19 @@ Community integration that lets a SlvCtrl+ server drive DG-LAB devices directly 
 Energy, following the protocol DG-LAB published at
 <https://github.com/dungeonlab-open/dglab-bluetooth-protocol>. No phone app, no relay server.
 
-> **Status: written from the documentation.** A real Coyote 3.0 is found and connects (on
-> Windows), but its controls have not been tried on it, and no Coyote 2.0, Pawprint, Civet or
-> Opossum has been seen yet. The byte encoders are checked against every example of the
-> documentation and the device logic against simulated peripherals (`node --test`). For a first
-> try on a stimulator: electrodes off the body, or intensity limits at their lowest.
+> **Status: work in progress. It still needs improvements before it can be relied on.** It is
+> written from the documentation and has seen little real hardware so far:
+>
+> - Coyote 3.0: found and connects (on Windows). Its controls have not been tried on it.
+> - Pawprint: with firmware 1.1 it connects and sends its readings; their accuracy, the button and
+>   the lights are not checked. With firmware 1.0 it sends nothing.
+> - Coyote 2.0, Civet, Opossum: never seen on real hardware, only simulated.
+>
+> Expect rough edges: devices that need several tries to connect, values to confirm, missing
+> features (see [What is not done](#what-is-not-done)). Reports and fixes are welcome. The byte
+> encoders are checked against every example of the documentation and the device logic against
+> simulated peripherals (`node --test`). For a first try on a stimulator: electrodes off the
+> body, or intensity limits at their lowest.
 
 ## Devices
 
@@ -88,8 +96,9 @@ so the values above replace whatever the official app had stored.
 
 ## What is not done
 
-- Custom pulse shapes: a channel plays a steady pulse (one frequency, one level). Patterns are
-  made by changing `pulseA` / `frequencyA` over time from an automation.
+- Trials on real hardware of everything listed in the status at the top of this page.
+- Custom pulse shapes: a channel plays a steady pulse or one of the built-in patterns. Other
+  shapes are made by changing `pulseA` / `frequencyA` over time from an automation.
 - The Pawprint's built-in trigger modes (random reaction, probability, thresholds): the sensor is
   put in raw mode and reports its readings; the logic belongs in SlvCtrl+ automations.
 - Open points of the documentation, decided as follows until checked on hardware:
