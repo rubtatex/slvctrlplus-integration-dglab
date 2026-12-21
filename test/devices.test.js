@@ -357,3 +357,23 @@ test('Pawprint, Civet and Opossum: first commands and readings', { skip }, async
     await opossum.close();
     assert.equal(opo.write.written.at(-1), 'B30000');
 });
+
+test('an unnamed device that does not answer is asked again, a few times only', { skip }, async () => {
+    const { provider } = await createProvider({});
+    const interest = provider.createScanInterest();
+    const silent = {
+        id: 'silent',
+        advertisement: {},
+        state: 'disconnected',
+        connectAsync: async () => { throw new Error('Disconnected'); },
+        disconnectAsync: async () => undefined,
+    };
+
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+        await assert.rejects(provider.connectBleDevice({ detectionId: 'silent', peripheral: silent }), /could not be asked its name/);
+        assert.equal(interest.matches(silent), true, `still wanted after try ${attempt}`);
+    }
+
+    await assert.rejects(provider.connectBleDevice({ detectionId: 'silent', peripheral: silent }), /try 4 of 4/);
+    assert.equal(interest.matches(silent), false);
+});

@@ -5,6 +5,8 @@
 - The integration now describes the Mission Control card of each device in its manifest (`card`
   of a device): the app no longer holds anything about DG-LAB. Needs a SlvCtrl+ server and app
   that know described cards; with older ones the devices get the generic card.
+- An unnamed Bluetooth device that does not answer when asked for its name is asked again, up to
+  four times, instead of being ruled out at the first failure.
 - The Pawprint is marked as having nothing to drive; the Opossum's buttons and the Civet's zero
   and display flip are marked as belonging on the Devices page.
 

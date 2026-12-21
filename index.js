@@ -26,10 +26,15 @@ export const isAnonymous = peripheral => {
         && 0 === (advertisement.serviceData ?? []).length;
 };
 
+// How often an unnamed device that does not answer is asked for its name
+const PROBE_ATTEMPTS = 4;
+
 export default function setup(api) {
     const deviceClasses = createDeviceClasses(api);
     /** Unnamed devices already asked for their name, which were not DG-LAB ones */
     const notOurs = new Set();
+    /** Unnamed devices that could not be asked (no answer, link lost), with how often it failed */
+    const failed = new Map();
 
     for (const [kind, deviceClass] of Object.entries(deviceClasses)) {
         api.registerDeviceType(DEVICE_TYPES[kind], deviceClass);
@@ -84,11 +89,34 @@ export default function setup(api) {
                     throw new Error(`'${peripheral.advertisement?.localName}' is not a DG-LAB device`);
                 }
 
-                // Whatever happens next, this device is not asked twice
+                // Ruled out while it is being asked, so it is not offered a second time meanwhile
                 notOurs.add(peripheral.id);
-                link = await openLink(peripheral);
 
-                const name = link.has(NAME) ? (await link.read(NAME)).toString('utf-8') : '';
+                let name;
+
+                try {
+                    link = await openLink(peripheral);
+                    name = link.has(NAME) ? (await link.read(NAME)).toString('utf-8') : '';
+                } catch (error) {
+                    // No answer is not a "no": a device that was waking up or busy gets other tries.
+                    // After a few of them it is left alone, like a device that is not ours.
+                    const failures = (failed.get(peripheral.id) ?? 0) + 1;
+
+                    failed.set(peripheral.id, failures);
+                    link?.close();
+                    await peripheral.disconnectAsync?.().catch(() => undefined);
+
+                    if (failures < PROBE_ATTEMPTS) {
+                        notOurs.delete(peripheral.id);
+                    }
+
+                    throw new Error(
+                        `An unnamed Bluetooth device could not be asked its name (try ${failures} of ${PROBE_ATTEMPTS}): ${error.message}`,
+                        { cause: error },
+                    );
+                }
+
+                failed.delete(peripheral.id);
 
                 kind = kindOfName(name);
 
