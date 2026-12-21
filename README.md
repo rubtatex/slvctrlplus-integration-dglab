@@ -52,7 +52,8 @@ The **Pawprint** does not show itself on its own: once it is on, press and hold 
 its three shoulder lights alternate between white and blue. Only then can it be found. A unit that
 announces itself as `47L120100` runs firmware 1.0: it connects, but the documentation only
 describes firmware 1.1 (`47L120300`), and on a real 1.0 unit no reading came through. Update it
-from the DG-LAB app (Settings, Update Accessory Firmware).
+from the DG-LAB app (Settings, Update Accessory Firmware): the same unit, once updated, sent its
+angles, acceleration, voltage and battery level.
 
 The machine needs a Bluetooth Low Energy adapter, as for the other Bluetooth integrations.
 
