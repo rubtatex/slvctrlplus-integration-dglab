@@ -4,7 +4,8 @@ Community integration that lets a SlvCtrl+ server drive DG-LAB devices directly 
 Energy, following the protocol DG-LAB published at
 <https://github.com/dungeonlab-open/dglab-bluetooth-protocol>. No phone app, no relay server.
 
-> **Status: work in progress. It still needs improvements before it can be relied on.** It is
+> **Status: early version (0.2), work in progress. It still needs improvements before it can be
+> relied on.** It is
 > written from the documentation and has seen little real hardware so far:
 >
 > - Coyote 3.0: found and connects (on Windows). Its controls have not been tried on it.
