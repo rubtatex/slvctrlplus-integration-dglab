@@ -5,6 +5,10 @@
 - The integration now describes the Mission Control card of each device in its manifest (`card`
   of a device): the app no longer holds anything about DG-LAB. Needs a SlvCtrl+ server and app
   that know described cards; with older ones the devices get the generic card.
+- Automation rules can *give a shock* (Coyote) and *set both channels to zero* (Coyote, Opossum).
+  Needs a server that runs rules; an older one ignores these actions.
+- A Coyote 3.0 is found from Linux too: what it announces there looked like the mark of another
+  maker, and it was ruled out. It now connects to a server on a Raspberry Pi 4.
 - An unnamed Bluetooth device that does not answer when asked for its name is asked again, up to
   four times, instead of being ruled out at the first failure.
 - Seen on real hardware: a Pawprint with firmware 1.0 (`47L120100`) is found after a long press

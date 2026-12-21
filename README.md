@@ -8,7 +8,7 @@ Energy, following the protocol DG-LAB published at
 > relied on.** It is
 > written from the documentation and has seen little real hardware so far:
 >
-> - Coyote 3.0: found and connects (on Windows). Its controls have not been tried on it.
+> - Coyote 3.0: found and connects (on Windows and on a Raspberry Pi 4). Its controls have not been tried on it.
 > - Pawprint: with firmware 1.1 it connects and sends its readings; their accuracy, the button and
 >   the lights are not checked. With firmware 1.0 it sends nothing.
 > - Coyote 2.0, Civet, Opossum: never seen on real hardware, only simulated.
@@ -29,7 +29,8 @@ Energy, following the protocol DG-LAB published at
 | Civet | `47L124000` | `dgLabCivet` | Pressure (kPa), pressure range (the pressures counted as 0 % and 100 %), pressure level (%), arousal (%), set to zero, flip display. Battery. Arousal is not reported by the sensor: it is worked out here from the rises of the pressure above its recent average, and fades with a 10 s half-life. |
 | Opossum | `47L127000` | `dgLabOpossum` | Per channel: intensity (0-200), vibration (0-100 %). Pause. Buttons held. Battery. |
 
-All attributes can be used from automations like those of any other device.
+All attributes can be used from automations like those of any other device. On top of them,
+automation rules get *Give a shock* (Coyote) and *Set both channels to zero* (Coyote, Opossum).
 
 ### Coyote patterns and shock mode
 
