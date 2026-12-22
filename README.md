@@ -14,7 +14,7 @@ Energy, following the protocol DG-LAB published at
 > - Coyote 2.0, Civet, Opossum: never seen on real hardware, only simulated.
 >
 > Expect rough edges: devices that need several tries to connect, values to confirm, missing
-> features (see [What is not done](#what-is-not-done)). Reports and fixes are welcome. The byte
+> features (see the [roadmap](ROADMAP.md)). Reports and fixes are welcome. The byte
 > encoders are checked against every example of the documentation and the device logic against
 > simulated peripherals (`node --test`). For a first try on a stimulator: electrodes off the
 > body, or intensity limits at their lowest.
@@ -97,6 +97,8 @@ The Coyote 3.0 keeps these three values across power cycles and the protocol sen
 so the values above replace whatever the official app had stored.
 
 ## What is not done
+
+What comes next is in the **[roadmap](ROADMAP.md)**. In detail:
 
 - Trials on real hardware of everything listed in the status at the top of this page.
 - Custom pulse shapes: a channel plays a steady pulse or one of the built-in patterns. Other
